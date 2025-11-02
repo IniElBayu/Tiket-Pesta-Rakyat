@@ -1,0 +1,65 @@
+<html>
+
+<head>
+<title>PeRak | Sign In</title>
+  <link rel="icon" href="../image/p.png">
+    <link rel="stylesheet" href="../css/materialize.min.css">
+    <link rel="stylesheet" href="../css/ionicons.min.css">
+    <script src="../js/jquery-3.2.1.min.js"></script>
+    <script src="../js/materialize.min.js"></script>
+</head>
+
+<body>
+    <?php include "navl.php"; ?>
+    <?php
+    include "koneksi.php";
+    $s = mysqli_query($conn, 'select * from user where username="'.$_SESSION['user'].'" ');
+    $q = mysqli_fetch_array($s);
+    $id_user = $q['id_user'];
+    ?>
+        <div class="container">
+            <div class="row">
+                <div class="col s12">
+                    <div class="card-panel default">
+                        <center>
+                            <h1><i class="ion-android-cart"></i> Keranjang Anda</h1>
+                            <p>Mohon tunggu Notifikasi dari Admin</p>
+                            <b>Nb:</b> <i>sebelum cetak tiket, anda harus mengisi </i><i><a href="pengaturan.php">data diri anda.</i>
+                    </div>
+                </div>
+                <div class="col s4">
+                    <?php
+                include "koneksi.php";
+                $sql = mysqli_query($conn, 'select * from reserv where id_user="'.$id_user.'" ');
+                while($query = mysqli_fetch_array($sql)) {
+                ?>
+                        <div class="card-panel green">
+                            <b class="white-text">Code Booking</b>
+                            <p>
+                                <?=$query['reserv_code'];?>
+                            </p>
+                            <b class="white-text">Status</b>
+                            <p>
+                                <?php
+                                if($query['status'] == 'Proses') {
+                                    echo "Proses";
+                                } else {
+                                ?>
+                                    <a href="cetak.php?id_reserv=<?=$query['id_reserv'];?>" target="_blank"><button class="btn waves-effect blue"><i class="ion-android-print"></i></button></a>
+                                   
+                <a href="index.php"><button class="btn waves-effect red"><i class="ion-close object-position: right;"></i></button></a>
+                                    <?php
+                                }
+                                ?>
+                            </p>
+                        </div>
+                        <?php } ?>
+                </div>
+                
+            </div>
+        </div>
+        
+        <?php include "footer.php";?>
+</body>
+
+</html>
